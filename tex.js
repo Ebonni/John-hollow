@@ -68,7 +68,7 @@ G.M = {
  iron:S({color:'#151413',metalness:.6,roughness:.6}),
  fence:S({map:G.tex('fence'),transparent:true,alphaTest:.5,side:THREE.DoubleSide,roughness:.8}),
  glass:S({color:'#22303a',transparent:true,opacity:.18,roughness:.1,metalness:.5,depthWrite:false,side:THREE.DoubleSide}),
- window:S({color:'#0c1218',emissive:new THREE.Color('#0a1824'),emissiveIntensity:1,roughness:.2,metalness:.4}),
+ window:S({color:'#0c1218',emissive:new THREE.Color('#0a1824'),emissiveIntensity:.3,roughness:.2,metalness:.4}),
  litwin:S({color:'#3a2a10',emissive:new THREE.Color('#ffb060'),emissiveIntensity:.35}),
  water:S({map:G.tex('water'),color:'#0a0c0e',roughness:.08,metalness:.9}),
  cloth:S({color:'#3a3632',roughness:1}),

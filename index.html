@@ -63,6 +63,20 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 #end h2{font:400 72px "IM Fell English SC",serif;margin:0;letter-spacing:.1em}
 #end p{font:italic 22px "IM Fell English",serif;color:#bfb2a0;margin:0}
 #skip{position:fixed;right:28px;top:22px;font-size:14px;color:var(--dim);display:none}
+#puz .pbox{width:min(660px,92vw);max-height:88vh;overflow:auto;padding:24px 30px;background:#15110f;border:1px solid #4a3e34;box-shadow:0 20px 60px #000}
+#puz h3{margin:6px 0 10px;font:400 26px "IM Fell English SC",serif;text-align:center}
+#puz .row,#puz .inv{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+#puz button{min-height:44px;padding:8px 14px;font:16px "Special Elite",monospace;background:#2e2622;color:#e9dfd0;border:1px solid #5a4a3e;cursor:pointer}
+#puz button:hover,#puz button:focus-visible{background:#4a3a30;outline:2px solid #8a7a6a}
+#puz button.go{background:#5a1a14}
+#puz .big{font:64px "Special Elite",monospace;text-align:center;letter-spacing:.1em}
+#puz .slot{display:inline-flex;align-items:center;justify-content:center;width:86px;height:110px;border:1px dashed #6a5e52;color:#eee;font-size:14px}
+#puz .keys button{width:54px;height:130px;background:#e8e2d4;color:#111;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+#puz .keys small{font-size:11px;color:#666}
+#puz .dial{width:110px;height:110px;border-radius:50%;font-size:18px}
+#puz .idesc{color:#bfb2a0;text-align:center;font:17px/1.5 "IM Fell English",serif;margin:8px 0}
+#puz .pfoot{text-align:center;font-size:13px;color:#7a6e62;margin-top:16px}
+#room{position:fixed;left:50%;top:15%;transform:translateX(-50%);font:30px "IM Fell English SC",serif;opacity:0;transition:opacity 1.2s;text-shadow:0 0 12px #000;pointer-events:none}
 #hint{position:fixed;left:50%;top:20px;transform:translateX(-50%);font-size:14px;color:var(--dim);display:none}
 </style>
 </head>
@@ -85,6 +99,8 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 <div id="skip">Space: next · Esc: skip</div>
 
 <div id="note" class="panel"><div class="paper"><h3 id="ntitle"></h3><p id="nbody"></p><small>E or click to put it down</small></div></div>
+<div id="puz" class="panel"></div>
+<div id="room"></div>
 <div id="pad" class="panel"><div class="box"><div class="scr" id="pscr">____</div><div class="keys" id="pkeys"></div><p>Type the digits, Enter to try, Esc to step back</p></div></div>
 <div id="dead" class="panel"><h2>You are not done yet</h2><button class="btn" id="retry">Try again</button></div>
 <div id="pause" class="panel"><h2>Paused</h2><button class="btn" id="resume">Resume</button><div class="sets"><label>Mouse sensitivity <input type="range" data-set="sens" min="0.3" max="3" step="0.1"></label><label>Field of view <input type="range" data-set="fov" min="50" max="85" step="1"></label><label><input type="checkbox" data-set="inv"> Invert mouse Y</label><label><input type="checkbox" data-set="bob"> Head bob</label><label>Elias <select data-set="voice" style="font:inherit;background:#1a1614;color:#e9dfd0;border:1px solid #6a5e52"><option value="full">Full voice</option><option value="breath">Breathing only</option></select></label></div></div>
@@ -97,7 +113,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
   <button class="btn" id="cont" style="display:none">Continue</button>
   <div id="loading">Loading…</div>
   <div class="sets"><label>Mouse sensitivity <input type="range" data-set="sens" min="0.3" max="3" step="0.1"></label><label>Field of view <input type="range" data-set="fov" min="50" max="85" step="1"></label><label><input type="checkbox" data-set="inv"> Invert mouse Y</label><label><input type="checkbox" data-set="bob"> Head bob</label><label>Elias <select data-set="voice" style="font:inherit;background:#1a1614;color:#e9dfd0;border:1px solid #6a5e52"><option value="full">Full voice</option><option value="breath">Breathing only</option></select></label></div>
-  <div class="ctl">WASD move · Mouse look · Shift run · E or Space interact · F flashlight · Tab objective<br>Left click attack · R reload · 1 2 3 or wheel weapons · Esc pause<br>Headphones on. Lights off. Desktop browser with a mouse.</div>
+  <div class="ctl">WASD move · Mouse look · Shift run · E or Space interact · F flashlight<br>I inventory · M map · Tab current goal · Left click attack · R reload · 1 2 3 or wheel weapons · Esc pause<br>Headphones on. Lights off. Desktop browser with a mouse.</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

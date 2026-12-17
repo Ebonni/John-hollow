@@ -29,15 +29,22 @@ You can also publish it with GitHub Pages: go to **Settings → Pages → Deploy
 
 ## Structure
 
-- **Flashback intro**: five voiced, painted memory fragments.
-- **The real world**: a forest road, the front garden (gate, fountain, old oak with a grave, mailbox), the house (foyer, living room, kitchen, dining room, hall, study) and the back garden (greenhouse, swing, well).
-- **Apartment opening**: the phone call, the TV, the knock, the letter, the car keys, then the drive and crash as painted flashbacks.
-- **Clue chain**: mailbox → angel statue (spare key) → front door → fire poker → covered mirror → calendar → study keypad → diary and bolt cutters → music box → back door → swing → well.
-- **Three other-side dimensions**, each entered through an object in the house:
-  1. *The Wrong House* (the mirror): waves of Hollows and Crawlers. You start with the fire poker and find the **pistol** here.
-  2. *The Drowned Garden* (the music box): the **shotgun** and a Brute.
-  3. *The Hollow* (the well): the boss fight against the Mourner.
-- **Ending**: dawn in the garden.
+- **Prologue**: Elias's apartment. The phone call, the TV, the knock, her letter.
+- **The drive**: painted flashbacks, then the crash.
+- **The grounds**: forest road, front garden (gate, mailbox, angel fountain), back garden (greenhouse, swing, well).
+- **The mansion**, on three floors:
+  - *Ground floor*: foyer with a grand staircase and balcony, living room, library, dining room, kitchen, pantry, back hall.
+  - *Upper floor*: gallery, master bedroom, nursery, bathroom, study.
+  - *Basement*: cellar stairs, boiler room, darkroom.
+- **Locks and keys**: spare key, brass key, moth key, cellar key, study keypad, an electric lock that needs power, a door jammed from the other side (a shortcut) and a chained back door.
+- **Puzzles**:
+  - Set the grandfather clock to the time revealed in the bathroom mirror steam.
+  - Order four books by the library plaque's poem.
+  - Play her lullaby on the piano (the music box in the study plays the missing notes).
+  - Open the jewelry box with the nursery mural's symbols.
+  - Develop the photograph in the darkroom.
+- **Other-side dimensions**: the mirror (the pistol), the black bathtub water (the shotgun), and the well (the final boss).
+- **Survival**: inventory (I), map (M), current goal (Tab), tape-recorder save points, scarce ammo and bandages. Creatures roam the real house after each trip to the other side.
 
 ## Horror design
 
