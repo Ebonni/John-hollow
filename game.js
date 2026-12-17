@@ -99,6 +99,7 @@ const A={c:null,loops:{},
  pickup(){this.tone('sine',660,660,.12,.12);this.tone('sine',990,990,.25,.09,null,.08)},
  hurt(){this.nz(.25,.4,'lowpass',600)},
  musicbox(){const n=[659,784,880,784,659,587,523,587,659,523];n.forEach((f,i)=>{this.tone('triangle',f,f*.998,1.4,.08,null,i*.42);this.tone('sine',f*2,f*2,.6,.025,null,i*.42)})},
+ tinnitus(){ this.tone('sine',4200,4100,6,.035); this.tone('sine',60,40,3,.4); },
  crow(out){this.tone('sawtooth',900,500,.25,.07,['bandpass',1400,3],0,out);this.tone('sawtooth',850,480,.3,.06,['bandpass',1400,3],.35,out)}
 };
 // enemy sounds come from the enemy's position
@@ -111,9 +112,10 @@ function hideSub(){ subEl.style.opacity=0; }
 function say(key){ return new Promise(res=>{ VO.q.push({key,res}); if(!VO.cur)nextVO(); }); }
 function sayNow(key){ VO.q.forEach(i=>i.res()); VO.q=[]; if(VO.cur){const c=VO.cur;VO.cur=null;c.a.onended=null;c.a.pause();c.res()} return say(key); }
 function nextVO(){ const it=VO.q.shift(); if(!it){VO.cur=null;return}
-  const [who,text]=LINES[it.key]; showSub(who==='M'?(named?'Mara':'A voice'):'Elias',text);
-  const a=new Audio('vo/'+it.key+'.mp3'); a.volume=1; VO.cur={a,res:it.res}; let done=false;
-  const fin=()=>{ if(done)return; done=true; if(VO.cur&&VO.cur.a===a){VO.cur=null; hideSub();} it.res(); setTimeout(()=>{if(!VO.cur)nextVO()},350); };
+  const [who,text,st]=LINES[it.key]; showSub(who==='M'?(named?'Mara':'A voice'):'Elias',text);
+  const breathOnly=SET.voice==='breath'&&who==='E', minEnd=performance.now()+(breathOnly?text.length*62+900:0);
+  const a=new Audio(breathOnly?'vo/_'+(st||'n')+'.mp3':'vo/'+it.key+'.mp3'); a.volume=1; VO.cur={a,res:it.res}; let done=false;
+  const fin=()=>{ if(done)return; const wait=minEnd-performance.now(); if(wait>0){ setTimeout(fin,wait); return; } done=true; if(VO.cur&&VO.cur.a===a){VO.cur=null; hideSub();} it.res(); setTimeout(()=>{if(!VO.cur)nextVO()},350); };
   a.onended=fin; a.onerror=()=>setTimeout(fin,text.length*60+900); const p=a.play(); if(p)p.catch(()=>setTimeout(fin,text.length*60+900)); }
 function grunt(){ const a=new Audio('vo/hurt.mp3'); a.volume=.8; a.play().catch(()=>{}); }
 function stopVO(){ VO.q.forEach(i=>i.res()); VO.q=[]; if(VO.cur){VO.cur.a.pause();VO.cur.res();VO.cur=null} hideSub(); }
@@ -480,7 +482,7 @@ async function enterOther(name,retry){ runTok++; const tok=runTok, ok=()=>tok===
 async function leaveOther(name){ mode='trans'; A.teleport(); whiteFlash(); await fadeOut(900);
   if(name==='o1'){ S.o1done=true; setDim('real',{x:-2.6,z:-6,yaw:PI/2*-1}); objective(S.calendar?'Open the study. The keypad wants four digits':'Find a way into the locked study'); }
   if(name==='o2'){ S.o2done=true; setDim('real',{x:5.4,z:-6.2,yaw:PI}); objective(S.backOpen?'Go to the well':'Cut the chain on the back door'); }
-  sync(); mode='play'; fadeIn(1500); P.hp=100; updHud(); save('real'); setTimeout(()=>say('back'),1200); }
+  sync(); mode='play'; A.silence(6); A.tinnitus(); P.daze=1; fadeIn(4000); P.hp=100; updHud(); save('real'); setTimeout(()=>say('back'),3200); }
 async function ending(){ mode='cine'; runTok++; await fadeOut(1800); $('hud').style.display='none'; setDim('dawn',{x:5.2,z:-12.5,yaw:0}); sync(); G.obj.chain.visible=false;
   P.yaw=Math.atan2(-(7-5.2),-(-18+12.5)); P.yaw=Math.atan2(-(7-5.2),(12.5-18)*-1)*-1; lookAt(7,1.1,-18);
   showGhost(7,-18,PI,'sit',.42); ghost.swing=true; catAt('real',8.6,-16.4,-2.4); Object.values(VMS).forEach(m=>m.visible=false);
@@ -541,9 +543,9 @@ function controlsCard(){ const h=$('hint'); h.innerHTML='WASD move · Mouse look
 $('begin').onclick=()=>{ A.init(); lockPointer(); startApt(); };
 $('cont').onclick=contGame;
 $('again').onclick=()=>location.reload();
-const SET={sens:1,inv:false,fov:62,bob:true}; try{Object.assign(SET,JSON.parse(localStorage.getItem('hollow.set')||'{}'))}catch(e){}
+const SET={sens:1,inv:false,fov:62,bob:true,voice:'full'}; try{Object.assign(SET,JSON.parse(localStorage.getItem('hollow.set')||'{}'))}catch(e){}
 function applySet(){ sens=SET.sens; camera.fov=SET.fov; camera.updateProjectionMatrix(); document.querySelectorAll('[data-set]').forEach(el=>{ const k=el.dataset.set; if(el.type==='checkbox')el.checked=!!SET[k]; else el.value=SET[k]; }); try{localStorage.setItem('hollow.set',JSON.stringify(SET))}catch(e){} }
-document.querySelectorAll('[data-set]').forEach(el=>el.addEventListener('input',()=>{ const k=el.dataset.set; SET[k]=el.type==='checkbox'?el.checked:+el.value; applySet(); }));
+document.querySelectorAll('[data-set]').forEach(el=>el.addEventListener('input',()=>{ const k=el.dataset.set; SET[k]=el.type==='checkbox'?el.checked:el.tagName==='SELECT'?el.value:+el.value; applySet(); }));
 applySet();
 $('resume').onclick=()=>{ paused=false; $('pause').style.display='none'; lockPointer(); };
 /* ================= input ================= */
@@ -610,7 +612,7 @@ function update(dt){
   // body: heartbeat + breathing instead of a health bar
   P.hb=(P.hb||0)-dt; if((P.fear>.3||P.hp<50)&&P.hb<=0){ A.beat(); P.hb=lerp(1.2,.38,Math.max(P.fear,1-P.hp/100)); }
   P.br=(P.br||2)-dt; if((P.fear>.45||P.hp<40||P.stam<.3)&&P.br<=0){ const fast=P.fear>.6||P.hp<30; A.breath(fast); P.br=fast?.9:1.6; }
-  P.dmgFx=Math.max(0,(P.dmgFx||0)-dt*1.2); postU.hurt.value=Math.max(P.dmgFx,(1-P.hp/100)*.85+(P.hp<35?Math.sin(gt*3)*.08:0)); postU.fear.value=Math.max(postU.fear.value*.0,P.fear*.8); postU.time.value=gt;
+  P.dmgFx=Math.max(0,(P.dmgFx||0)-dt*1.2); postU.hurt.value=Math.max(P.dmgFx,(1-P.hp/100)*.85+(P.hp<35?Math.sin(gt*3)*.08:0)); P.daze=Math.max(0,(P.daze||0)-dt*.12); postU.fear.value=Math.max(P.fear*.8,P.daze*1.6); postU.time.value=gt;
   P.hp=Math.min(100,P.hp+(P.hp<100&&P.fear<.1?dt*1.2:0));
   // prompt
   const it=mode==='play'?nearItem():null; if(it){ const lab=typeof it.label==='function'?it.label():it.label; promptEl.innerHTML='<kbd>E</kbd>'; promptEl.appendChild(document.createTextNode(lab)); promptEl.style.opacity=1; } else promptEl.style.opacity=0;
