@@ -33,6 +33,11 @@ const C = {
  plaster: cnv(256,256,(g,w,h,r)=>{g.fillStyle='#2c2a26';g.fillRect(0,0,w,h);blot(g,w,h,r,20,'40,30,15',.6,70);noise(g,w,h,r,4000,.2)},43),
  ash: cnv(512,512,(g,w,h,r)=>{g.fillStyle='#1a1717';g.fillRect(0,0,w,h);blot(g,w,h,r,50,'60,50,48',.5,90);blot(g,w,h,r,20,'80,10,10',.3,60);noise(g,w,h,r,9000,.3,'140,130,120')},47),
  fence: cnv(128,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#141210';for(let x=6;x<w;x+=21){g.fillRect(x,14,5,h-14);g.beginPath();g.moveTo(x-4,18);g.lineTo(x+2.5,0);g.lineTo(x+9,18);g.fill()}g.fillRect(0,40,w,6);g.fillRect(0,h-40,w,6)},0),
+ rust: cnv(512,512,(g,w,h,r)=>{g.fillStyle='#3a1e10';g.fillRect(0,0,w,h);blot(g,w,h,r,80,'110,50,18',.6,90);blot(g,w,h,r,50,'40,20,10',.7,70);blot(g,w,h,r,25,'20,12,8',.8,50);
+  for(let i=0;i<120;i++){const x=r()*w,y=r()*h*.4,l=60+r()*h*.6,gr=g.createLinearGradient(0,y,0,y+l);gr.addColorStop(0,'rgba(90,35,10,.55)');gr.addColorStop(1,'rgba(90,35,10,0)');g.fillStyle=gr;g.fillRect(x,y,1+r()*4,l)}
+  for(let i=0;i<40;i++){g.fillStyle=`rgba(70,60,50,${r()*.5})`;g.beginPath();g.ellipse(r()*w,r()*h,4+r()*30,3+r()*20,r()*3,0,7);g.fill()} noise(g,w,h,r,12000,.35,'150,80,40'); noise(g,w,h,r,8000,.4)},67),
+ grate: cnv(256,256,(g,w,h,r)=>{g.clearRect(0,0,w,h);g.fillStyle='#4a2a18';for(let i=0;i<=8;i++){g.fillRect(i*32-3,0,6,h);g.fillRect(0,i*32-3,w,6)}g.globalCompositeOperation='source-atop';blot(g,w,h,r,40,'20,10,5',.8,40);blot(g,w,h,r,30,'120,60,20',.5,30);noise(g,w,h,r,5000,.4)},71),
+ chain: cnv(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#5a4a3c';g.lineWidth=3;for(let i=-8;i<16;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32+h,h);g.stroke();g.beginPath();g.moveTo(i*32+h,0);g.lineTo(i*32,h);g.stroke()}},0),
  calendar: cnv(256,320,(g,w,h)=>{g.fillStyle='#d8d0bc';g.fillRect(0,0,w,h);g.fillStyle='#7a1a14';g.fillRect(0,0,w,60);g.fillStyle='#f0e8d8';g.font='bold 36px Georgia';g.textAlign='center';g.fillText('APRIL',w/2,44);g.fillStyle='#333';g.font='18px Georgia';for(let d=1;d<=30;d++){const c=(d+2)%7,rw=(d+2)/7|0;g.fillText(d,22+c*35,100+rw*40)}g.strokeStyle='#b01810';g.lineWidth=4;const c=(12+2)%7,rw=(12+2)/7|0;g.beginPath();g.ellipse(22+c*35,94+rw*40,18,16,0,0,7);g.stroke();g.fillStyle='#b01810';g.font='italic 17px Georgia';g.fillText('she comes home',w/2,h-18)},0),
  photo: cnv(128,160,(g,w,h,r)=>{g.fillStyle='#bfb29a';g.fillRect(0,0,w,h);g.fillStyle='#5a5246';g.fillRect(10,10,w-20,h-40);g.fillStyle='#2a241e';g.beginPath();g.ellipse(44,70,16,22,0,0,7);g.fill();g.fillRect(26,90,36,40);g.beginPath();g.ellipse(84,66,15,20,0,0,7);g.fill();g.fillRect(70,86,32,44);g.fillStyle='#1a1512';g.fillRect(30,50,28,14);
   g.strokeStyle='#e8e0d0';g.lineWidth=2;for(let i=0;i<26;i++){g.beginPath();g.moveTo(70+r()*28,48+r()*10);g.lineTo(70+r()*28,76+r()*12);g.stroke()}g.fillStyle='#3a2a20';g.font='italic 12px Georgia';g.fillText('us, before',30,h-14)},53),
@@ -80,6 +85,9 @@ G.M = {
  bone:S({color:'#d8d2c4',roughness:.6}),
  eye:new THREE.MeshBasicMaterial({color:'#ff2a1a'}),
  cateye:new THREE.MeshBasicMaterial({color:'#9dff6a'}),
+ rust:S({map:G.tex('rust'),roughness:.85,metalness:.35}),
+ grate:S({map:G.tex('grate'),transparent:true,alphaTest:.4,side:THREE.DoubleSide,roughness:.8,metalness:.4}),
+ chain:S({map:G.tex('chain'),transparent:true,alphaTest:.4,side:THREE.DoubleSide,roughness:.7,metalness:.5}),
  ghost:new THREE.MeshBasicMaterial({color:'#cfe4ff',transparent:true,opacity:.0,blending:THREE.AdditiveBlending,depthWrite:false}),
  portal:new THREE.MeshBasicMaterial({color:'#fff4e0',transparent:true,opacity:.85,side:THREE.DoubleSide}),
  ember:new THREE.MeshBasicMaterial({color:'#ff5a1a'}),
