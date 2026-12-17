@@ -2,7 +2,7 @@
 
 A first-person 3D psychological horror game that runs in the browser, built with three.js.
 
-Elias wakes up next to his wrecked car in the woods with no memory of the crash. Through the trees he sees a porch light he somehow recognises. The big house behind it holds clues about *her*, a woman named in fragments: two coffee cups, a scratched-out photograph, a note signed only "M." Some things in the house pull him somewhere else entirely.
+At three in the morning, Elias's phone rings in his apartment, and the voice on the line is one he hasn't heard in a long time. The TV turns itself on. Someone knocks on his door. Waiting on the doormat is a letter, and he recognises the handwriting: it's his wife Mara's. She has left the porch light on for him at their old house in the woods. On the drive there, he crashes. Inside the house, some things pull him somewhere else entirely.
 
 ## Play
 
@@ -31,12 +31,21 @@ You can also publish it with GitHub Pages: go to **Settings → Pages → Deploy
 
 - **Flashback intro**: five voiced, painted memory fragments.
 - **The real world**: a forest road, the front garden (gate, fountain, old oak with a grave, mailbox), the house (foyer, living room, kitchen, dining room, hall, study) and the back garden (greenhouse, swing, well).
-- **Clue chain**: mailbox → grave → key → front door → fire poker → covered mirror → calendar → study keypad → diary and bolt cutters → music box → back door → swing → well.
+- **Apartment opening**: the phone call, the TV, the knock, the letter, the car keys, then the drive and crash as painted flashbacks.
+- **Clue chain**: mailbox → angel statue (spare key) → front door → fire poker → covered mirror → calendar → study keypad → diary and bolt cutters → music box → back door → swing → well.
 - **Three other-side dimensions**, each entered through an object in the house:
   1. *The Wrong House* (the mirror): waves of Hollows and Crawlers. You start with the fire poker and find the **pistol** here.
   2. *The Drowned Garden* (the music box): the **shotgun** and a Brute.
   3. *The Hollow* (the well): the boss fight against the Mourner.
 - **Ending**: dawn in the garden.
+
+## Horror design
+
+- **Light**: deep shadows, a narrow flashlight with a volumetric beam, flickering bulbs and thick fog.
+- **Post-processing**: film grain, chromatic aberration, vignette, and fear-based desaturation and distortion.
+- **Sound**: spatial audio (HRTF), with footsteps upstairs, breathing behind you, slamming doors, rattling pipes and sub-bass drones. The ambience drops to silence right before a scare.
+- **Fake-outs**: a figure that vanishes when you look at it, dining chairs that turn to face you, and portraits that flip.
+- **No HUD**: health shows as blood at the screen edges, heartbeat and heavy breathing, shaking hands and a limp. Press Tab to see your objective.
 
 ## Tech
 
