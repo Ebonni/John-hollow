@@ -6,7 +6,7 @@
 <title>Hollow</title>
 <meta name="claude:search" content="Hollow is a first-person 3D psychological horror game that runs in the browser. A man wakes from a car crash in the woods and explores a big abandoned house and its front and back gardens, finding clues and unlocking rooms. Some objects pull him into nightmarish other dimensions where he fights creatures with a fire poker, then a pistol, then a shotgun. It has voiced flashbacks and memory echoes, like Silent Hill or Layers of Fear.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Special+Elite&family=Homemade+Apple&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#e9dfd0;--dim:#9a8e80;--red:#b01810}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -21,13 +21,13 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 #flashw{background:#fff;opacity:0}
 #fb{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#000}
 #hud{display:none}
-#cross{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(240,230,210,.75)}
+#cross{position:fixed;left:50%;top:50%;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:rgba(240,230,210,.8);opacity:0;transition:opacity .4s}
 #hp{position:fixed;left:32px;bottom:30px;width:220px}
 #hp .bar{height:6px;background:rgba(255,255,255,.12)}#hp .bar i{display:block;height:100%;width:100%;background:#c9bfae;transition:width .2s}
 #hp small,#wpn small{color:var(--dim);font-size:13px}
-#wpn{position:fixed;right:34px;bottom:28px;text-align:right}
+#wpn{position:fixed;right:34px;bottom:28px;text-align:right;opacity:0;transition:opacity .8s}
 #wpn b{font:30px "IM Fell English",serif;font-weight:400}
-#obj{position:fixed;left:32px;top:28px;max-width:46ch;font:italic 19px "IM Fell English",serif;color:#cfc4b4;opacity:0;transition:opacity 1s}
+#obj{position:fixed;left:32px;top:28px;max-width:46ch;font:italic 19px "IM Fell English",serif;color:#cfc4b4;opacity:0;transition:opacity 1.5s;text-shadow:0 0 8px #000}
 #boss{position:fixed;left:50%;top:34px;width:min(520px,70vw);transform:translateX(-50%);display:none;text-align:center;font:20px "IM Fell English SC",serif;letter-spacing:.06em}
 #boss .bar{height:7px;background:rgba(255,255,255,.1);margin-top:6px}#boss .bar i{display:block;height:100%;background:var(--red);width:100%}
 #sub{position:fixed;left:50%;bottom:11vh;padding:8px 18px;background:rgba(0,0,0,.45);transform:translateX(-50%);max-width:min(900px,88vw);text-align:center;font-size:21px;line-height:1.45;opacity:0;transition:opacity .35s;text-shadow:0 2px 6px #000,0 0 14px #000}
@@ -38,6 +38,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 #pick div{animation:pk 3s forwards}@keyframes pk{0%{opacity:0;transform:translateX(20px)}10%,75%{opacity:1;transform:none}100%{opacity:0}}
 .panel{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);pointer-events:auto}
 #note .paper{width:min(560px,90vw);min-height:360px;padding:40px 44px;background:#d6cbb2;color:#2a1c14;font:20px/1.6 "IM Fell English",serif;box-shadow:0 20px 60px #000;transform:rotate(-1deg);position:relative}
+#note.hand .paper p{font:19px/1.9 "Homemade Apple",cursive;color:#1a2440}
 #note h3{margin:0 0 18px;font:26px "IM Fell English SC",serif}#note p{margin:0 0 12px;white-space:pre-wrap}
 #note small{position:absolute;bottom:14px;left:44px;font:14px "Special Elite",monospace;color:#6a5a4a}
 #pad .box{width:300px;padding:26px;background:#1a1816;border:2px solid #3a342e;border-radius:12px}
@@ -52,7 +53,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 .btn{min-width:240px;padding:13px 26px;font:20px "Special Elite",monospace;color:var(--ink);background:rgba(20,16,14,.6);border:1px solid #6a5e52;cursor:pointer}
 .btn:hover,.btn:focus-visible{background:rgba(110,20,14,.55);outline:none;border-color:#b0a090}
 #title .ctl{margin-top:22px;max-width:620px;text-align:center;font-size:14px;color:var(--dim);line-height:1.8}
-#title label{font-size:14px;color:var(--dim);display:flex;gap:10px;align-items:center}
+.sets{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;max-width:640px}.sets label{font-size:14px;color:var(--dim);display:flex;gap:8px;align-items:center}
 #loading{font-size:14px;color:var(--dim);height:20px}
 #pause{display:none;flex-direction:column;gap:14px}
 #pause h2{font:400 44px "IM Fell English SC",serif;margin:0 0 10px}
@@ -68,9 +69,6 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 <body>
 <div id="game"></div>
 <canvas id="fb" width="1280" height="720"></canvas>
-<canvas id="grain" class="ov" width="256" height="256" style="width:100%;height:100%"></canvas>
-<div id="vig" class="ov"></div>
-<div id="hurt" class="ov"></div>
 <div id="flashw" class="ov"></div>
 <div id="fade" class="ov"></div>
 
@@ -78,7 +76,6 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
   <div id="cross"></div>
   <div id="obj"></div>
   <div id="boss">The Mourner<div class="bar"><i></i></div></div>
-  <div id="hp"><small>Elias</small><div class="bar"><i></i></div></div>
   <div id="wpn"><small id="wkeys">1 poker</small><br><b id="wname">Hands</b><div id="ammo"></div></div>
   <div id="pick"></div>
 </div>
@@ -90,7 +87,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
 <div id="note" class="panel"><div class="paper"><h3 id="ntitle"></h3><p id="nbody"></p><small>E or click to put it down</small></div></div>
 <div id="pad" class="panel"><div class="box"><div class="scr" id="pscr">____</div><div class="keys" id="pkeys"></div><p>Type the digits, Enter to try, Esc to step back</p></div></div>
 <div id="dead" class="panel"><h2>You are not done yet</h2><button class="btn" id="retry">Try again</button></div>
-<div id="pause" class="panel"><h2>Paused</h2><button class="btn" id="resume">Resume</button><label>Mouse sensitivity <input type="range" id="sens2" min="0.5" max="3" step="0.1" value="1.4"></label></div>
+<div id="pause" class="panel"><h2>Paused</h2><button class="btn" id="resume">Resume</button><div class="sets"><label>Mouse sensitivity <input type="range" data-set="sens" min="0.3" max="3" step="0.1"></label><label>Field of view <input type="range" data-set="fov" min="50" max="85" step="1"></label><label><input type="checkbox" data-set="inv"> Invert mouse Y</label><label><input type="checkbox" data-set="bob"> Head bob</label></div></div>
 <div id="end" class="panel"><h2>HOLLOW</h2><p>Chapter One: The House in the Woods</p><p style="font-style:normal;font-size:16px;color:#7a6e62;margin-top:26px">To be continued.</p><button class="btn" id="again" style="margin-top:30px">Return to title</button></div>
 
 <div id="title">
@@ -99,8 +96,8 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 "S
   <button class="btn" id="begin">Begin</button>
   <button class="btn" id="cont" style="display:none">Continue</button>
   <div id="loading">Loading…</div>
-  <label>Mouse sensitivity <input type="range" id="sens" min="0.5" max="3" step="0.1" value="1.4"></label>
-  <div class="ctl">WASD move · Mouse look · Shift run · E interact · F flashlight<br>Left click attack · R reload · 1 2 3 weapons · Esc pause<br>Headphones on. Lights off. Desktop browser with a mouse.</div>
+  <div class="sets"><label>Mouse sensitivity <input type="range" data-set="sens" min="0.3" max="3" step="0.1"></label><label>Field of view <input type="range" data-set="fov" min="50" max="85" step="1"></label><label><input type="checkbox" data-set="inv"> Invert mouse Y</label><label><input type="checkbox" data-set="bob"> Head bob</label></div>
+  <div class="ctl">WASD move · Mouse look · Shift run · E or Space interact · F flashlight · Tab objective<br>Left click attack · R reload · 1 2 3 or wheel weapons · Esc pause<br>Headphones on. Lights off. Desktop browser with a mouse.</div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

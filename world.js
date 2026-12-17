@@ -115,6 +115,8 @@ function buildReal(){
   cyl(-3.2,0,7.2,.03,.03,1.9,M.darkwood); const coat=cyl(-3.2,.7,7.3,.18,.28,1.1,M.cloth); coat.material=new THREE.MeshStandardMaterial({color:'#4a1414',roughness:1});
   box(-2,0,1,1.6,.02,2.2,M.rug,{col:false,cast:false});
 
+  { const ck=new THREE.Group(); ck.position.set(-3.65,0,1.1); ck.rotation.y=PI/2; const o={col:false,parent:ck}; box(0,0,0,.55,2.2,.38,M.darkwood,o); box(0,1.55,.2,.36,.36,.02,M.ceramic,o); const pend=new THREE.Group(); pend.position.set(0,1.3,.2); const rod=new THREE.Mesh(G.boxGeo(.015,.7,.01),M.metal); rod.position.y=-.35; pend.add(rod); const bob=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.02,12),M.metal); bob.rotation.x=PI/2; bob.position.y=-.72; pend.add(bob); ck.add(pend); add(ck); colBox(-3.65,1.1,.4,.6); G.obj.pendulum=pend; G.obj.clockPos=new THREE.Vector3(-3.65,1.5,1.1); }
+  G.obj.bulbs=[]; [[0,4.5],[0,-4.5],[8,-4]].forEach(([x,z])=>{ cyl(x,2.9,z,.006,.006,.7,M.cloth,{cast:false}); const b=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),M.glow.clone()); b.position.set(x,2.85,z); add(b); G.obj.bulbs.push(b); });
   /* --- living room --- */
   box(-11.55,0,4,.9,1.45,2.6,M.stone); box(-11.1,0,4,.05,.9,1.2,M.black,{col:false}); box(-11.4,1.45,4,1.3,.12,2.9,M.darkwood,{col:false}); box(-11.85,1.57,4,.3,2,1.4,M.brick,{col:false});
   for(let i=0;i<7;i++){const e=new THREE.Mesh(G.boxGeo(.12,.06,.1),M.ember);e.position.set(-11.2+r()*.15,.05,3.6+r()*.8);add(e)}
@@ -134,7 +136,7 @@ function buildReal(){
   flat(8,.022,4,7.6,7.6,M.stone,1.2);
 
   /* --- dining (chairs face the walls) --- */
-  table(-8,-4,4.2,1.3); [[-9.6,-4.9],[-8,-4.9],[-6.4,-4.9],[-9.6,-3.1],[-8,-3.1],[-6.4,-3.1]].forEach(([x,z],i)=>chair(x,z<-4?z-.3:z+.3,z<-4?0:PI));
+  table(-8,-4,4.2,1.3); G.obj.diningChairs=[[-9.6,-4.9],[-8,-4.9],[-6.4,-4.9],[-9.6,-3.1],[-8,-3.1],[-6.4,-3.1]].map(([x,z])=>chair(x,z<-4?z-.35:z+.35,z<-4?PI:0));
   cyl(-8,.77,-4,.05,.08,.3,M.metal); for(let i=-1;i<=1;i++)cyl(-8+i*.15,1.07,-4,.02,.02,.18,M.ceramic,{cast:false});
   for(let i=0;i<6;i++)cyl(-9.5+i*.6,.77,-4+((i%2)?.35:-.35),.15,.15,.015,M.ceramic,{cast:false});
 
@@ -142,7 +144,7 @@ function buildReal(){
   box(-3.84,0,-6,.1,2.5,1.4,M.darkwood,{col:false}); const mir=box(-3.78,.15,-6,.02,2.2,1.2,new THREE.MeshStandardMaterial({color:'#0a0d10',metalness:1,roughness:.05}),{col:false});
   const sheet=new THREE.Group(); box(0,0,0,.12,2.6,1.55,M.sheet,{col:false,parent:sheet}); box(.08,0,.0,.1,.6,1.6,M.sheet,{col:false,parent:sheet}); sheet.position.set(-3.7,0,-6); add(sheet); G.obj.mirrorSheet=sheet;
   box(-3.6,0,-6,.6,.3,1.6,M.darkwood).visible=false;
-  [[3.88,-1.6,-PI/2],[-3.88,-.7,PI/2]].forEach(([x,z,ry])=>{ const p=vplane(x,1.7,z,.5,.6,M.photo,ry,.5); });
+  G.obj.portraits=[[3.88,-1.6,-PI/2],[-3.88,-.7,PI/2],[3.88,-6.6,-PI/2]].map(([x,z,ry])=>vplane(x,1.7,z,.5,.6,M.photo,ry,.5));
   flat(0,.024,-4,2,7,M.rug,4);
 
   /* --- study --- */
@@ -166,8 +168,7 @@ function buildReal(){
   // oak + grave
   cyl(-15,0,17,.7,1.1,6.5,M.bark,{col:true,seg:12});
   [[5.5,.9,0],[6,-.8,1.4],[6.6,.7,2.8],[5,-.9,4.2],[7,.4,5.2]].forEach(([y,rz,ry])=>{ const b=new THREE.Mesh(new THREE.CylinderGeometry(.12,.4,6,7),M.bark); b.geometry.translate(0,3,0); b.position.set(-15,y,17); b.rotation.set(0,ry,rz); add(b); });
-  const grave=new THREE.Group(); grave.position.set(-12.6,0,15.2); grave.rotation.y=.4; box(0,0,0,.7,.85,.16,M.stone,{col:false,parent:grave}); const gt=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,.16,14,1,false,0,PI),M.stone); gt.rotation.x=PI/2; gt.rotation.z=PI/2; gt.position.y=.85; gt.rotation.set(PI/2,0,-PI/2); grave.add(gt); add(grave); colBox(-12.6,15.2,.8,.4);
-  const mound=new THREE.Mesh(new THREE.SphereGeometry(.7,12,6),M.dirt); mound.scale.set(.8,.22,1.4); mound.position.set(-12.3,0,16.1); mound.rotation.y=.4; add(mound); G.obj.mound=mound;
+  // grandfather clock (foyer) and hanging bulbs
   // mailbox
   cyl(2.9,0,28.2,.05,.05,1.1,M.darkwood); box(2.9,1.1,28.2,.32,.3,.55,M.metal,{col:false}); box(3.08,1.3,28.1,.02,.2,.05,new THREE.MeshStandardMaterial({color:'#7a1a12'}),{col:false}); colBox(2.9,28.2,.4,.6);
   // hedges (dead)
@@ -279,5 +280,49 @@ function makeGunModel(kind){ const g=new THREE.Group(); const gm=new THREE.MeshS
   g.traverse(o=>{if(o.isMesh)o.castShadow=false}); return g; }
 G.makeGunModel = makeGunModel;
 
-G.buildWorld = function(scene){ buildReal(); buildO1(); buildO2(); buildO3(); Object.values(G.dims).forEach(d=>{ d.group.visible=false; scene.add(d.group); }); };
+/* =================== ELIAS'S APARTMENT =================== */
+function buildApt(){
+  D=Dim('apt'); G.dims.apt=D; const HH=2.7, r=G.rng(5);
+  const flo=new THREE.MeshStandardMaterial({map:G.tex('wood'),color:'#8a7a6a',roughness:.7}), wall=new THREE.MeshStandardMaterial({map:G.tex('plaster'),color:'#9a9488',roughness:1}), cor=new THREE.MeshStandardMaterial({map:G.tex('plaster'),color:'#6a6a58',roughness:1});
+  flat(0,0,0,26,10,flo,2); const ce=new THREE.Mesh(G.planeGeo(26,10,3),M.plaster); ce.rotation.x=PI/2; ce.position.set(-2.5,HH,0); add(ce);
+  wallX(-3,-4,2,HH,wall); wallX(-3,6,7,HH,wall); box(4,0,-3,4,.9,.2,wall); box(4,2.3,-3,4,.4,.2,wall,{col:false});
+  const win=box(4,.9,-3.02,4,1.4,.04,new THREE.MeshBasicMaterial({map:G.cityTex()}),{col:false}); G.obj.aptWin=win;
+  const rainP=new THREE.Mesh(new THREE.PlaneGeometry(4,1.4),new THREE.MeshBasicMaterial({map:G.rainTex(),transparent:true,opacity:.5,depthWrite:false})); rainP.position.set(4,1.6,-2.9); add(rainP); G.obj.aptRain=rainP;
+  wallX(3,-4,-2.5,HH,wall); wallX(3,-1.5,7,HH,wall); box(-2,2.1,3,1,HH-2.1,.2,wall,{col:false}); box(-2,0,2.93,1,2.1,.06,M.darkwood); G.obj.bedDoorPos=new THREE.Vector3(-2,1.2,2.9);
+  wallZ(7,-3,3,HH,wall); wallZ(-4,-3,-1,HH,wall); wallZ(-4,1,3,HH,wall); box(-4,2.1,0,.2,HH-2.1,2,wall,{col:false});
+  wallX(-1,-7,-4,HH,wall); wallX(1,-7,-4,HH,wall);
+  wallZ(-7,-2.2,-1,HH,cor); wallZ(-7,1,2.2,HH,cor); box(-7,2.1,0,.2,HH-2.1,2,cor,{col:false});
+  wallX(-2.2,-13,-7,HH,cor); wallX(2.2,-13,-7,HH,cor); wallZ(-13,-2.2,2.2,HH,cor);
+  const sign=box(-12.85,1.9,0,.04,.25,.7,new THREE.MeshBasicMaterial({color:'#2a6a3a'}),{col:false});
+  // front door
+  const p=new THREE.Group(); p.position.set(-7,0,-1); box(0,0,1,.07,2.1,2,M.darkwood,{col:false,parent:p}); box(-.06,1,1.75,.05,.05,.05,M.metal,{col:false,parent:p}); add(p); G.obj.aptDoor={pivot:p,col:colBox(-7,0,.25,2),open:false,target:0,openAng:-1.5};
+  G.obj.doors.push(G.obj.aptDoor);
+  // living room
+  const sofa=new THREE.Group(); sofa.position.set(.2,0,1.9); const so={col:false,parent:sofa}; const sc=new THREE.MeshStandardMaterial({color:'#2a3038',roughness:1}); box(0,0,0,2.2,.45,.9,sc,so); box(0,.45,.35,2.2,.5,.2,sc,so); box(-1.05,.45,0,.15,.25,.9,sc,so); box(1.05,.45,0,.15,.25,.9,sc,so); add(sofa); colBox(.2,1.9,2.2,.9);
+  table(.2,.4,1.1,.6); const ph=new THREE.Group(); ph.position.set(.45,.77,.35); box(0,0,0,.22,.07,.18,new THREE.MeshStandardMaterial({color:'#1a1a1a',roughness:.4}),{col:false,parent:ph}); box(0,.07,0,.2,.04,.05,new THREE.MeshStandardMaterial({color:'#222',roughness:.4}),{col:false,parent:ph}); add(ph); G.obj.phone=ph;
+  for(let i=0;i<5;i++)box(-.2+r()*.6,.77,.3+r()*.3,.08,.11,.08,new THREE.MeshStandardMaterial({color:'#3a5a3a',roughness:.2,metalness:.3,transparent:true,opacity:.7}),{col:false});
+  box(-1.5,0,-2.65,1.6,.5,.45,M.darkwood); const tv=box(-1.5,.5,-2.7,1.3,.78,.12,new THREE.MeshStandardMaterial({color:'#050505',roughness:.3}),{col:false});
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.68),new THREE.MeshBasicMaterial({color:'#000'})); scr.position.set(-1.5,.89,-2.63); add(scr); G.obj.tv=scr;
+  cyl(-3.4,0,2.4,.12,.15,.04,M.metal); cyl(-3.4,0,2.4,.015,.015,1.5,M.metal); cyl(-3.4,1.5,2.4,.22,.14,.28,new THREE.MeshStandardMaterial({color:'#d8c8a0',emissive:new THREE.Color('#ffb060'),emissiveIntensity:.5}),{cast:false});
+  box(-3.6,0,-2.3,.5,.85,1.2,M.darkwood); const fr=box(-3.6,.85,-2.3,.25,.02,.32,M.darkwood,{col:false}); G.obj.aptFrame=fr;
+  for(let i=0;i<3;i++)box(-3.6,.87,-1.9+i*.06,.18,.01,.24,M.paper,{col:false});
+  flat(.2,.01,.6,3,2.2,M.rug,3);
+  // kitchen
+  box(6.6,0,0,.8,.92,4.4,M.darkwood); box(6.6,.92,0,.85,.05,4.45,M.stone,{col:false}); box(6.6,.88,-.6,.5,.06,.6,M.metal,{col:false});
+  G.obj.aptMugs=[]; [[6.55,-.75],[6.7,-.45]].forEach(([x,z])=>G.obj.aptMugs.push(cyl(x,.9,z,.045,.04,.1,M.ceramic)));
+  box(6.5,0,2.55,.85,1.9,.7,M.ceramic); box(6.95,1.6,0,.04,.3,.3,M.ceramic,{col:false});
+  // hallway keys + corridor letter
+  const kh=box(-5.4,1.35,-.93,.3,.06,.04,M.darkwood,{col:false}); const keys=new THREE.Group(); keys.position.set(-5.4,1.25,-.9); const kr=new THREE.Mesh(new THREE.TorusGeometry(.03,.006,5,10),M.metal); keys.add(kr); const kk=new THREE.Mesh(G.boxGeo(.015,.08,.004),M.metal); kk.position.y=-.06; keys.add(kk); const fob=new THREE.Mesh(G.boxGeo(.03,.05,.015),M.black); fob.position.set(.03,-.05,0); keys.add(fob); add(keys); G.obj.carKeys=keys;
+  const lt=new THREE.Mesh(new THREE.PlaneGeometry(.22,.11),M.paper); lt.rotation.x=-PI/2; lt.rotation.z=.4; lt.position.set(-7.7,.012,.2); lt.visible=false; add(lt); G.obj.letter=lt;
+  cyl(-9.5,2.5,0,.006,.006,.2,M.cloth,{cast:false}); const cb=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),M.glow.clone()); cb.position.set(-9.5,2.45,0); add(cb); G.obj.corBulb=cb;
+  for(let i=0;i<3;i++){ const dd=box(-11.5+i*2.2,0,2.12,1,2.1,.06,M.darkwood,{col:false}); if(i===2)dd.visible=false; }
+  D.spawn={x:1.2,z:.9,yaw:.35};
+}
+G.cityTex=()=>{ const c=document.createElement('canvas');c.width=512;c.height=180;const g=c.getContext('2d'),r=G.rng(4);const gr=g.createLinearGradient(0,0,0,180);gr.addColorStop(0,'#05070c');gr.addColorStop(1,'#141a26');g.fillStyle=gr;g.fillRect(0,0,512,180);
+  for(let i=0;i<18;i++){const x=r()*512,w=30+r()*60,h=50+r()*110;g.fillStyle='#04050a';g.fillRect(x,180-h,w,h);for(let k=0;k<20;k++)if(r()<.25){g.fillStyle=r()<.7?'rgba(255,200,120,.7)':'rgba(160,190,255,.6)';g.fillRect(x+4+(k%4)*(w/4),180-h+8+(k/4|0)*14,5,6)}}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t; };
+G.rainTex=()=>{ const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d'),r=G.rng(8);g.strokeStyle='rgba(200,215,230,.55)';for(let i=0;i<70;i++){const x=r()*128,y=r()*256,l=6+r()*22;g.lineWidth=.6+r();g.beginPath();g.moveTo(x,y);g.lineTo(x+(r()-.5)*2,y+l);g.stroke()}for(let i=0;i<40;i++){g.fillStyle='rgba(220,230,240,.4)';g.beginPath();g.arc(r()*128,r()*256,1+r()*2,0,7);g.fill()}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,1);return t; };
+
+G.buildWorld = function(scene){ buildReal(); buildApt(); buildO1(); buildO2(); buildO3(); Object.values(G.dims).forEach(d=>{ d.group.visible=false; scene.add(d.group); }); };
 })();
