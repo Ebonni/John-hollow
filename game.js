@@ -808,7 +808,7 @@ function updBodyMirrors(dt,spd){ MIRRORS.forEach(m=>{ m.visible=dimName==='real'
   setB(eliasB,'upperarmR',-Math.sin(w)*.35*k,0,0); setB(eliasB,'upperarmL',-1.1,0,.15); setB(eliasB,'forearmL',-.5,0,0); setB(eliasB,'head',-P.pitch*.6,0,0); }
 (function loadModels(){ if(!THREE.GLTFLoader)return; const L=new THREE.GLTFLoader(); let n=0; const b=$('begin'), c=$('cont'); b.disabled=true; c.disabled=true;
   const done=()=>{ n++; $('loading').textContent=n<MODEL_LIST.length?`Loading models ${n} / ${MODEL_LIST.length}`:''; if(n===MODEL_LIST.length){ b.disabled=false; c.disabled=false; onModels(); } };
-  MODEL_LIST.forEach(nm=>L.load('models/'+nm+'.glb',g=>{ g.scene.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); G.models[nm]=g.scene; done(); },undefined,()=>done())); })();
+  MODEL_LIST.forEach(nm=>L.load('models/'+nm+'.json',g=>{ g.scene.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); G.models[nm]=g.scene; done(); },undefined,()=>done())); })();
 setDim('real',null); sync();  $('fade').style.opacity=0;
 requestAnimationFrame(loop);
 if(location.hash==='#debug')window.__h={P,S:()=>S,setS:o=>Object.assign(S,o),W,give,enterOther,leaveOther,setDim,sync,enemies,spawnEnemy,G,mode:()=>mode,setMode:m=>mode=m,startReal,startApt,ending,camera,items,nearItem,attack,postU,A,inv:()=>INV,gain,clockPuzzle,bookPuzzle,pianoPuzzle,jewelPuzzle,trayPuzzle,goal,houseThreats,openMap,openInv};
