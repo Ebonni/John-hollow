@@ -46,6 +46,16 @@ You can also publish it with GitHub Pages: go to **Settings → Pages → Deploy
 - **Other-side dimensions**: the mirror (the pistol), the black bathtub water (the shotgun), and the well (the final boss).
 - **Survival**: inventory (I), map (M), current goal (Tab), tape-recorder save points, scarce ammo and bandages. Creatures roam the real house after each trip to the other side.
 
+## Lore
+
+Mara Vane illustrated children's books. Ashgrove, the house in the woods, belonged to her grandmother Edda. Elias and Mara lost their daughter Lily, stillborn at 34 weeks. Elias started drinking. On the night of April 11 they argued, and at ten to three he walked out. Mara got into the car because he was too drunk to drive. At 03:08 the car left Ashgrove Road.
+
+Edda's journals tell of *Saknaden*, the hollow by the well, which keeps whatever you cannot let go of. Grieving people who stay too long come back without faces.
+
+The house holds 16 documents to find: Edda's letter and journals, the hospital discharge note, the police report, a newspaper clipping, the therapist's notes, Elias's journal and unsent letter, Mara's sketchbook and last letter, the list of baby names, the liquor receipt, the wedding invitation and the unopened prescription. Memory echoes replay the argument, the fight on the stairs and the night he left.
+
+There are two endings, **Dawn** and **The Light Stays On**. Finding every document adds an extra scene.
+
 ## Horror design
 
 - **Light**: deep shadows, a narrow flashlight with a volumetric beam, flickering bulbs and thick fog.

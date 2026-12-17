@@ -364,7 +364,7 @@ function sync(){ const o=G.obj; S.doors=S.doors||{}; if(S.gate){o.gate.open=true
   o.poker.visible=!W.has.poker; o.cutters.visible=!S.cutters&&!INV.includes('cutters')&&!S.backOpen; o.chain.visible=!S.backOpen; o.mirrorSheet.visible=!S.o1in; o.wellCrank.visible=false;
   o.portraits.forEach(p=>p.rotation.z=S.t_port?PI:0); o.bookSlots.forEach((b,i)=>{ b.visible=!!S.books; if(S.books)b.material.color.set(['#7a1a14','#1a2a5a','#1e4a22','#111'][i]); });
   if(S.clock){ o.clockH.rotation.z=-(2+50/60)/12*PI*2; o.clockM.rotation.z=-50/60*PI*2; } o.lever.rotation.z=S.power?-.6:.6; G.lamps.forEach(l=>{ if(l.f===-1){ l.base=S.power?.7:0; l.color=S.power?'#ffb070':'#ff3020'; } });
-  o.o1pistol.visible=false; o.o2shotgun.visible=false; o.padLed.material.color.set(S.doors.g_study?'#4f4':'#f22'); }
+  Object.entries(DOCMESH).forEach(([id,m])=>{ const r=!!(S.docs&&S.docs[id]); m.visible=!r; m.userData.g.visible=!r; }); o.o1pistol.visible=false; o.o2shotgun.visible=false; o.padLed.material.color.set(S.doors.g_study?'#4f4':'#f22'); }
 
 /* ================= story: interactables ================= */
 const shadowFig=(()=>{ const g=new THREE.Group(), m=new THREE.MeshBasicMaterial({color:'#000',fog:true}); const h=new THREE.Mesh(new THREE.SphereGeometry(.15,10,8),m); h.scale.y=1.3; h.position.y=1.72; g.add(h); const b=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,1.5,8),m); b.position.y=.95; g.add(b); [-1,1].forEach(s=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(.035,.03,.95,6),m);a.position.set(s*.2,1.05,0);g.add(a)}); g.visible=false; scene.add(g); return g; })();
@@ -474,6 +474,30 @@ function realItems(){
   item('o2',0,1.3,22,2.6,'Step through the light',()=>leaveOther('o2'),()=>G.obj.o2portal.visible);
 }
 realItems();
+/* ================= lore documents ================= */
+const DOCS=[
+ ['edda_letter','A letter from Edda',-14.2,1.6,5.2,"Mara, my darling,\n\nThe house is yours now. Keep the porch light on, the way I always did. People in these woods walk at night when they are grieving, and a light tells them where the road is.\n\nOne thing more. Do not sit by the well when you are sad. It listens. It keeps what you give it, and it is never full.\n\nAll my love,\nMormor Edda"],
+ ['discharge','Hospital discharge summary',9.5,.8,-3.2,"Patient: Mara Vane, 31\nAdmitted: April 3\n\nIntrauterine fetal death confirmed at 34 weeks. Induction of labour. Delivered stillborn female, 2.1 kg.\nParents named her Lily.\n\nPatient stable. Grief counselling offered and declined.\nDischarge: April 12. Husband to collect."],
+ ['police','Police report (excerpt)',10.4,4.85,5.2,"Incident 0412-03: single-vehicle collision, Ashgrove Road, 03:08.\nVehicle left the road at a bend and struck a pine.\n\nDriver: VANE, Elias, 38. Conscious at scene. Blood alcohol 0.9 per mille. Unable to state where he was driving.\nPassenger: VANE, Mara, 31. Pronounced dead at scene.\n\nDriver repeatedly asked officers to \"turn the porch light off so she stops waiting.\"",'police'],
+ ['clipping','Newspaper clipping',14.5,1.05,6.6,"LOCAL WOMAN DIES IN CRASH NEAR ASHGROVE\n\nMara Vane, illustrator of the children's book Goodnight Little Star, died early Tuesday when the car her husband was driving left Ashgrove Road. Neighbours describe the couple as private. The Vanes had recently lost a child.\n\nElias Vane was released from hospital Thursday. He has been charged."],
+ ['halvorsen','Dr. Halvorsen, session notes',12,4.05,2,"Patient: E.V. Session 14.\n\nPatient again reports a telephone call at exactly 03:00 most nights. A woman's voice. He insists it is his late wife.\nPhone records show no incoming calls. They do show outgoing calls, from his phone, to the landline at Ashgrove, at 02:59.\n\nHe does not remember making them.\n\nRecommend: inpatient care. Patient declined. Patient asked if I believe in places that remember.",'halvorsen'],
+ ['unsent','A letter, never sent',-12.5,4.6,-7.5,"Mara,\n\nI keep writing \"I'm sorry\" and it keeps looking like a word someone else invented.\n\nI was the one driving. I know that. Everyone keeps telling me it was the drink, or the road, or the grief, like they're handing me things to hide behind. I don't want them.\n\nI want the night back. I want to stay in the kitchen with you and the two cups and say nothing at all.\n\nE."],
+ ['sketch','Mara\'s sketchbook',-8,4.05,7,"Page after page of the same small girl in a yellow raincoat. In some she has a lantern. In some she is waving from the porch.\n\nThe last page shows the girl at the edge of a well, looking down. Underneath, in pencil:\n\"No. Not this one. I don't want this ending.\""],
+ ['edda61','Edda\'s journal, 1961',-10.4,.82,-4.4,"Papa says the house was built here because of the well, not the other way around. The old people called the hollow in the woods \"Saknaden\", the missing. You go down to it when you cannot stop missing someone.\n\nMother went down after the boy died. She came back up and set the table for four for the rest of her life."],
+ ['edda74','Edda\'s journal, 1974',12,-3.95,-14,"Arvid from the farm went to the well every night after the fire took his wife.\nThis morning he came back.\n\nHe did not have a face anymore. Just smooth skin where it used to be, and a mouth that would not stop opening.\n\nThe hollow does that. It takes what you will not let go of, and then it takes the rest.\nI have nailed the well shut."],
+ ['receipt','A crumpled receipt',16,.05,-2,"ASHGROVE FUEL & GROCERY\nApril 11, 22:14\n\n1 × vodka 0.7 l\n1 × cigarettes\n1 × milk\n\nCash.",'receipt'],
+ ['names','A list of names',-12,4.9,7.3,"Astrid\nIngrid\nLily\nLily\nMaja\n\nLily is circled. Twice. Next to it, in Elias's handwriting: \"She's a Lily. Look at her.\"",'names'],
+ ['journal','Elias\'s journal',2,.05,-8,"Day 40-something.\nThe phone rang again at three. She said the light was on.\n\nI drove out tonight. I got as far as the bend. There's a new pine there, a young one, growing next to the one with the scar in the bark.\n\nI sat in the car until it was light. I didn't go up to the house. I'm not ready to see if she's there.\nI'm not ready to see if she isn't."],
+ ['edda83','Edda\'s journal, last entry',-3,4.05,-3,"I am old now and the well is open again. Somebody pulled out my nails.\n\nIf anyone reads this: the hollow is not cruel. It only gives you what you hold. Hold grief, and it gives you grief, in shapes.\n\nThe way out is the same as the way in. You have to let go of the rope."],
+ ['invite','Wedding invitation',-6.4,4.85,-9.3,"Mara Holm & Elias Vane\nrequest the pleasure of your company\nat Ashgrove, on the twelfth of April\n\nOn the back, in her handwriting: \"No red dress. I don't care what Mamma says.\""],
+ ['mara_last','A letter in the darkroom',11.2,-3.2,-4.2,"Eli,\n\nI'm developing the photos from the lake. You look happy in them. I'd forgotten you could.\n\nWhen Lily died I thought we'd go down together. I'm scared one of us will go down alone and not come up.\n\nWhatever happens, I'm not angry. I need you to hear that, even if you can't hear it yet.\n\nM."],
+ ['pills','Prescription bag',14.4,4.9,-3.4,"Pharmacy bag. Prescribed to: VANE, Elias.\nZopiclone 7.5 mg. Take one at bedtime. Do not combine with alcohol.\n\nThe bag is still stapled shut."],
+];
+function placeDocs(){ const grp=G.dims.real.group, pm=new THREE.MeshStandardMaterial({color:'#d8ccb0',roughness:1});
+  DOCS.forEach(([id,title,x,y,z,body,vo])=>{ const m=new THREE.Mesh(new THREE.PlaneGeometry(.26,.34),pm); m.rotation.x=-PI/2; m.rotation.z=Math.random()*1.2-.6; m.position.set(x,y+.012,z); grp.add(m);
+   const glint=new THREE.Mesh(new THREE.SphereGeometry(.012,6,6),new THREE.MeshBasicMaterial({color:'#fff4d8'})); glint.position.set(x+.1,y+.03,z+.12); grp.add(glint); m.userData.g=glint; DOCMESH[id]=m;
+   item('real',x,y+.3,z,2,'Read: '+title,()=>{ S.docs=S.docs||{}; const first=!S.docs[id]; S.docs[id]=1; m.visible=false; glint.visible=false; remember(title,body); openNote(title,body,first?vo:null,()=>{ const n=Object.keys(S.docs).length; if(first&&n===8)say('docs_half'); if(first&&n===DOCS.length){ S.allDocs=true; say('docs_all'); toast('Every memory found.'); } }); },()=>!(S.docs&&S.docs[id])); }); }
+const DOCMESH={}; placeDocs();
 /* ---------- house threats (after each trip to the other side) ---------- */
 function houseThreats(){ if(dimName!=='real')return; clearEnemies();
   if(S.o1done){ [['hollow',-1,0,-7,{x:0,z:-6}],['hollow',10,0,6,{x:10,z:6}],['crawler',-10,0,-6,{x:-10,z:-6}]].forEach(([t,x,y,z,h],i)=>{ if(!(S.killed||{})['a'+i]){ const e=spawnEnemy(t,x,z,y,h); e.tag='a'+i; e.state='chase'; e.g.position.y=y; } }); }
@@ -502,6 +526,9 @@ function triggers(dt){ if(mode!=='play')return; const x=P.pos.x,z=P.pos.z;
   if(!S.t_mirror&&S.t_enter&&rm&&rm.id==='hall'){ S.t_mirror=true; say('mirror'); setTimeout(()=>{ showGhost(0,-9.2,0,'stand',.22); say('echo_m').then(()=>hideGhost()); },3500); if(!W.has.poker)objective('Find something to defend yourself with'); else objective('Pull the sheet off the mirror'); }
   if(!S.t_upstairs&&P.y>3.5){ S.t_upstairs=true; setTimeout(()=>A.at(-10,4.5,-5,p=>A.slam(p)),2500); }
   if(!S.t_cellar&&P.y<-3){ S.t_cellar=true; A.silence(3); }
+  if(S.o1done&&!S.e_din&&rm&&rm.id==='dining'){ S.e_din=true; A.silence(6); showGhost(10,4.4,0,'stand',.3); say('echo_din_m').then(()=>say('echo_din_e')).then(()=>{ A.at(10,1,6,p=>A.slam(p)); flick(.6); hideGhost(); }); }
+  if(S.o2done&&!S.e_stairs&&rm&&rm.id==='foyer'&&P.y<1){ S.e_stairs=true; A.silence(5); showGhost(-1,1.2,PI,'stand',.3,4); say('echo_stairs_m').then(()=>hideGhost()); }
+  if(S.photo&&!S.e_door&&rm&&rm.id==='foyer'&&P.y<1){ S.e_door=true; A.silence(8); say('echo_door_e').then(()=>{ showGhost(0,8.6,0,'stand',.32); return say('echo_door_m'); }).then(()=>{ setDoor(G.obj.frontDoor,false,false); A.slam(A.pan(0,1.3,10)); flick(1); hideGhost(); setTimeout(()=>setDoor(G.obj.frontDoor,true),3000); }); }
   if(S.backOpen&&!S.t_garden&&z<-11&&P.y>-1){ S.t_garden=true; say('garden'); A.at(10,6,-22,p=>A.crow(p)); }
   if(S.t_garden&&!S.t_swing&&Math.hypot(x-8,z+20)<6&&P.y>-1){ S.t_swing=true; showGhost(8,-20,PI,'sit',.35); ghost.swing=true; say('swing_m').then(()=>say('swing')).then(()=>{hideGhost();ghost.swing=false}); }
   if(S.photo&&S.backOpen&&!S.t_catWell&&z<-14&&P.y>-1){ S.t_catWell=true; catAt('real',1.8,-26.4,-2.2); }
@@ -575,8 +602,12 @@ async function leaveOther(name){ mode='trans'; A.teleport(); whiteFlash(); await
 async function ending(){ mode='cine'; runTok++; await fadeOut(1800); $('hud').style.display='none'; setDim('dawn',{x:6,z:-14.5,yaw:0}); sync(); G.obj.chain.visible=false;
   P.yaw=Math.atan2(-(7-5.2),-(-18+12.5)); P.yaw=Math.atan2(-(7-5.2),(12.5-18)*-1)*-1; lookAt(8,1.1,-20);
   showGhost(8,-20,PI,'sit',.42); ghost.swing=true; catAt('real',9.6,-18.4,-2.4); Object.values(VMS).forEach(m=>m.visible=false);
-  await fadeIn(2500); await say('end1'); named=true; await say('end2'); await say('end3'); await new Promise(r=>setTimeout(r,1500)); hideGhost(); await new Promise(r=>setTimeout(r,1600)); await fadeOut(2500);
-  try{localStorage.removeItem('hollow.save')}catch(e){} mode='end'; if(document.exitPointerLock)document.exitPointerLock(); $('end').style.display='flex'; A.mix({}); }
+  await fadeIn(2500); await say('end1'); named=true; await say('end2'); await say('end3'); if(S.allDocs)await say('docs_all'); await say('choice');
+  const pickEnd=await new Promise(res=>{ if(document.exitPointerLock)document.exitPointerLock(); const p=$('puz'); p.innerHTML='<div class="pbox"><h3>What do you do?</h3><div class="row"><button data-e="A" class="go">Let her go</button><button data-e="B">Keep coming back</button></div></div>'; p.style.display='flex'; p.onclick=e=>{ const v=e.target.dataset&&e.target.dataset.e; if(v){ p.style.display='none'; p.onclick=null; res(v); } }; });
+  if(pickEnd==='A'){ await say('endA_m'); hideGhost(); await say('endA_e'); } else { await say('endB_e'); await say('endB_m'); A.at(P.pos.x,1,P.pos.z+3,p=>A.ring(p)); }
+  await new Promise(r=>setTimeout(r,1800)); hideGhost(); await fadeOut(2500);
+  try{localStorage.removeItem('hollow.save')}catch(e){} mode='end'; if(document.exitPointerLock)document.exitPointerLock();
+  $('endTitle').textContent=pickEnd==='A'?'Ending: Dawn':'Ending: The Light Stays On'; $('endNote').textContent=(S.allDocs?'Every memory found. ':'Memories found: '+Object.keys(S.docs||{}).length+' of '+DOCS.length+'. ')+(pickEnd==='A'?'He let go of the rope.':'Somewhere, a phone is ringing.'); $('end').style.display='flex'; A.mix({}); }
 function lookAt(x,y,z){ const dx=x-P.pos.x, dz=z-P.pos.z; P.yaw=Math.atan2(-dx,-dz); P.pitch=Math.atan2(y-1.6,Math.hypot(dx,dz)); }
 
 /* ================= flashback intro (painted 2D panels) ================= */
